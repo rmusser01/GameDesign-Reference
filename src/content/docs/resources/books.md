@@ -36,3 +36,8 @@ description: Books on game design, from general introductions to single topics.
 * [The Grasshopper: Games, Life and Utopia](https://broadviewpress.com/product/the-grasshopper-third-edition/) - Bernard Suits, 3rd edition, 2014
 * [Persuasive Games: The Expressive Power of Videogames](https://bogost.com/books/persuasive-games/) - Ian Bogost
     * How games make arguments and influence players.
+
+## See Also
+
+* [Courses](../courses/)
+* [Blogs & Newsletters](../blogs-and-newsletters/)
