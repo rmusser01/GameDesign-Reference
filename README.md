@@ -15,7 +15,8 @@ Open the most specific page in `src/content/docs/` and paste the link under the 
 Keep each link on one line. If a URL contains spaces or odd brackets, wrap it: `[Title](<url>)`.
 
 Each link lives on one page. Other pages point to that page under **See Also**. If you don't know where
-a link goes yet, put it in `src/content/docs/unsorted.md`.
+a link goes yet, put it in `src/content/docs/unsorted.md`. That page isn't in the sidebar. While developing, open
+it at `/GameDesign-Reference/unsorted/`.
 
 When a page covers several subtopics, give each one a `##` heading and use `###` for the resource types
 under it.
@@ -42,8 +43,17 @@ Drafts are hidden from the site, but anyone can read them in a public repository
 
 ## Add a page or a section
 
-- **Page:** create `src/content/docs/<section>/<page-name>.md` with a `title`. The sidebar picks it up.
-  Use only lowercase letters, numbers and hyphens in file and folder names, or links to the page break.
+- **Page:** create `src/content/docs/<section>/<page-name>.md`, starting with the block below. The sidebar
+  picks it up. Use only lowercase letters, numbers and hyphens in file and folder names, or links to the
+  page break.
+
+  ```md
+  ---
+  title: Page Name
+  description: One sentence on what this page covers.
+  ---
+  ```
+
 - **Section:** create the folder and add one line to `src/sections.mjs`.
 
 ## Preview
@@ -57,9 +67,9 @@ Needs Node 22.23.4 or newer. Run `npm ci` once.
 | `npm run check` | Checks links |
 | `npm test` | Tests the link check |
 
-`npm run check` fails on malformed links, links with no text, links to missing or draft pages, and
-file names with other characters. It
-warns about a URL that appears more than once. It doesn't open links, so it can't spot dead ones.
+`npm run check` fails on malformed links, links with no text, links to missing pages, links from a published
+page to a draft, and file names with other characters. Drafts may link to drafts. It warns about a URL that
+appears more than once. It doesn't open links, so it can't spot dead ones.
 
 ## Deploy
 
