@@ -31,3 +31,4 @@ description: How players learn a game, and how to teach without getting in the w
 * [Flow & Engagement](../flow-and-engagement/)
 * [Playtesting](../../process/playtesting/)
 * [Difficulty](../../systems/difficulty/)
+* [Guidance & Wayfinding](../../level-design/guidance-and-wayfinding/)

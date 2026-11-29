@@ -29,3 +29,4 @@ description: Keeping players absorbed, and what research on flow says about matc
 * [Motivation & Player Types](../motivation-and-player-types/)
 * [Rewards](../rewards/)
 * [Difficulty](../../systems/difficulty/)
+* [Pacing](../../level-design/pacing/)
