@@ -36,3 +36,4 @@ description: Making options viable and contests fair, and the methods designers 
 * [Randomness & Probability](../randomness-and-probability/)
 * [Difficulty](../difficulty/)
 * [Books](../../resources/books/)
+* [Competition](../../multiplayer/competition/)

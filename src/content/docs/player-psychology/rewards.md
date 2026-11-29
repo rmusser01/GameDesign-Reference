@@ -28,3 +28,4 @@ description: How rewards shape what players do, and when they backfire.
 * [Motivation & Player Types](../motivation-and-player-types/)
 * [Core Loops](../../systems/core-loops/), for compulsion loops
 * [Progression](../../systems/progression/)
+* [Monetization](../../economy/monetization/)

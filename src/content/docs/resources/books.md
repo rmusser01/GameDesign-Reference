@@ -16,6 +16,8 @@ description: Books on game design, from general introductions to single topics.
 
 ## Single Topics
 
+* [Game Mechanics: Advanced Game Design](https://www.peachpit.com/store/game-mechanics-advanced-game-design-9780321820273) - Ernest Adams, Joris Dormans, 2012
+    * Designing, testing and tuning core mechanics. Introduces Machinations. Out of print on paper, sold as an ebook.
 * [Game Balance](https://www.routledge.com/Game-Balance/Schreiber-Romero/p/book/9781498799577) - Ian Schreiber, Brenda Romero, 2021
 * [Game Feel: A Game Designer's Guide to Virtual Sensation](https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282) - Steve Swink, 2009
 * [An Architectural Approach to Level Design](https://www.routledge.com/Architectural-Approach-to-Level-Design-Second-edition/Totten/p/book/9780815361367) - Christopher W. Totten, 2nd edition, 2019
