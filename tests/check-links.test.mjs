@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import { checkLinks } from '../scripts/check-links.mjs';
 
@@ -111,4 +115,59 @@ test('counts bare URLs and autolinks as duplicates', () => {
   assert.deepEqual(errors, []);
   assert.equal(warnings.length, 2);
   for (const where of ['unsorted.md:4', 'unsorted.md:5', 'unsorted.md:6', 'systems/a.md:4']) assert.ok(warnings[0].includes(where), where);
+});
+
+test('reports other common link typos', () => {
+  for (const bad of ['[A] (https://x.com/a)', '[A(https://x.com/a)', '(A)[https://x.com/a]', '[A][https://x.com/a]']) {
+    const errors = errorsFor(bad);
+    assert.equal(errors.length, 1, bad);
+    assert.match(errors[0], /^a\.md:4 mistyped link/, bad);
+  }
+  assert.deepEqual(errorsFor('* [A](https://x.com/a) (2019) and (see https://x.com/b)'), []);
+});
+
+test('rejects hosts and ports that cannot exist', () => {
+  for (const bad of ['https://www,youtube.com/watch', 'https://x..com/a', 'https://x.com:99999/a']) {
+    assert.match(errorsFor(`[A](${bad})`)[0] ?? '', /^a\.md:4 malformed link/, bad);
+  }
+  for (const good of ['https://1.2.3.4/a', 'https://bücher.example/a', 'https://a_b.example.com/', 'https://x.com:8080/a']) {
+    assert.deepEqual(errorsFor(`[A](${good})`), [], good);
+  }
+});
+
+test('treats encoded and plain parentheses as one URL', () => {
+  const { warnings } = checkLinks([page('a.md', '[A](https://x.com/F_%28p%29)\n[B](https://x.com/F_(p))')]);
+  assert.equal(warnings.length, 1);
+  assert.deepEqual(errorsFor('[A](https://x.com/100%-fun)'), []); // a stray % must not crash the check
+});
+
+test('keeps different sites and different sections apart', () => {
+  const { warnings } = checkLinks([
+    page('a.md', '[A](https://x.com/a)\n[B](https://y.com/a)\n[C](https://x.com/b#one)\n[D](https://x.com/b#two)'),
+  ]);
+  assert.deepEqual(warnings, []);
+});
+
+test('skips images, tilde fences, and Windows line endings', () => {
+  assert.deepEqual(errorsFor('![](./picture.png)'), []);
+  assert.deepEqual(errorsFor('~~~\n[A]()\n~~~'), []);
+  assert.deepEqual(errorsFor('text\r\n[A](htp://x.com)\r\n'), ['a.md:5 malformed link: [A](htp://x.com)']);
+});
+
+test('the command fails on errors, also when run through a symlink', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'check-links-'));
+  t.after(() => rmSync(dir, { recursive: true }));
+  mkdirSync(join(dir, 'scripts'));
+  mkdirSync(join(dir, 'src/content/docs'), { recursive: true });
+  cpSync(new URL('../scripts/check-links.mjs', import.meta.url), join(dir, 'scripts/check-links.mjs'));
+  symlinkSync(join(dir, 'scripts/check-links.mjs'), join(dir, 'link.mjs'));
+  const bad = join(dir, 'src/content/docs/a.md');
+  for (const script of ['scripts/check-links.mjs', 'link.mjs']) {
+    writeFileSync(bad, '[A](htp://x.com)');
+    const failed = spawnSync(process.execPath, [join(dir, script)], { encoding: 'utf8' });
+    assert.equal(failed.status, 1, script);
+    assert.match(failed.stderr, /^error a\.md:1 malformed link/, script);
+    writeFileSync(bad, '[A](https://x.com)');
+    assert.equal(spawnSync(process.execPath, [join(dir, script)]).status, 0, script);
+  }
 });

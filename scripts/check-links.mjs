@@ -1,5 +1,5 @@
 // Checks link syntax, links between pages, and duplicate URLs. Makes no network requests.
-import { globSync, readFileSync } from 'node:fs';
+import { globSync, readFileSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -12,6 +12,9 @@ const LINK = new RegExp(`(!?)\\[(${LABEL})\\]\\([ \\t]*(${TARGET})${TITLE}[ \\t]
 const FENCE =
   /^(?:[ \t>]|[-*+][ \t]|\d+[.)][ \t])*(`{3,}(?=[^`\n]*\n)|~{3,})[^\n]*\n[\s\S]*?(?:^[ \t>]*\1[`~]*[ \t]*\r?$|$(?![\s\S]))/gm;
 const BARE_URL = /https?:\/\/[^\s<>"]+/gi;
+// [A] (url, [A][url, (A)[url and [A(url
+const TYPO = /\]\s+\(https?:|[\])]\[https?:|\[[^\[\]]*\(https?:/i;
+const HOST = /^([a-z0-9_-]+\.)+[a-z0-9-]+$/;
 const blank = (fill) => (match) => match.replace(/[^\r\n]/g, fill);
 
 // Code and comments are blanked in place so line numbers stay right.
@@ -24,7 +27,8 @@ const visible = (text) =>
 const routeOf = (path) => path.replace(/\.mdx?$/, '').replace(/(^|\/)index$/, '$1').replace(/([^/])$/, '$1/');
 const isDraft = (text) =>
   /^draft:[ \t]*true[ \t]*(#.*)?$/im.test(text.match(/^﻿?---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '');
-const isExternal = (href) => /^https?:\/\/[^\s/]+\.[^\s]+$/i.test(href) && URL.canParse(href);
+const isExternal = (href) =>
+  /^https?:\/\/[^\s/]+\.[^\s]+$/i.test(href) && URL.canParse(href) && HOST.test(new URL(href).hostname);
 
 // Undo Markdown's own escaping: <...> around the URL, and backslashes before punctuation.
 const hrefOf = (target) =>
@@ -39,11 +43,17 @@ function trimBareUrl(url) {
   }
 }
 
-// Scheme, trailing slash and utm_* tracking don't make a URL a different resource.
+// Scheme, trailing slash, %-encoding and utm_* tracking don't make a URL a different resource.
 function duplicateKey(href) {
   const url = new URL(href);
+  let path = url.pathname;
+  try {
+    path = decodeURI(path);
+  } catch {
+    // A stray % isn't an encoding. Compare the path as written.
+  }
   const query = new URLSearchParams([...url.searchParams].filter(([name]) => !name.startsWith('utm_')));
-  return `${url.host}${url.pathname.replace(/\/+$/, '')}?${query}${url.hash}`;
+  return `${url.host}${path.replace(/\/+$/, '')}?${query}${url.hash}`;
 }
 
 export function checkLinks(pages) {
@@ -58,7 +68,7 @@ export function checkLinks(pages) {
     if (!/^[a-z0-9-]+$/.test(path.replace(/\.mdx?$/, '').replaceAll('/', ''))) {
       errors.push(`${path}:1 file name may use only a-z, 0-9 and -`);
     }
-    visible(text).split(/\r?\n/).forEach((line, index) => {
+    visible(text).split('\n').forEach((line, index) => {
       const where = `${path}:${index + 1}`;
       const fail = (reason) => errors.push(`${where} ${reason}`);
       const record = (href) => {
@@ -87,6 +97,7 @@ export function checkLinks(pages) {
 
       const rest = line.replace(LINK, ' ');
       if (rest.includes('](')) fail(`malformed link, or one split across lines: ${line.trim()}`);
+      else if (TYPO.test(rest)) fail(`mistyped link: ${line.trim()}`);
       for (const [bare] of rest.matchAll(BARE_URL)) if (isExternal(trimBareUrl(bare))) record(trimBareUrl(bare));
     });
   }
@@ -97,7 +108,7 @@ export function checkLinks(pages) {
   return { errors, warnings };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const root = fileURLToPath(new URL('../src/content/docs/', import.meta.url));
   const pages = globSync('**/*.{md,mdx}', { cwd: root })
     .sort()
