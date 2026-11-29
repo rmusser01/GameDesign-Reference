@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import { sections } from './src/sections.mjs';
 
 // CI supplies owner/repo, so the URL follows the repo. With a custom domain, set site and delete base.
-const [owner, repo] = (process.env.GITHUB_REPOSITORY ?? 'example/GD-Wiki').split('/');
+const [owner, repo] = (process.env.GITHUB_REPOSITORY ?? 'example/GameDesign-Reference').split('/');
 
 export default defineConfig({
   site: `https://${owner}.github.io`,

@@ -116,7 +116,7 @@ It makes no network requests. CI runs it before the build.
 
 ## Other calls to check
 
-- Site title "Game Design Reference", repo name `GD-Wiki`.
+- Site title "Game Design Reference", repo name `GameDesign-Reference`.
 - MIT license, matching Infosec_Reference.
 - Nothing is pushed and no GitHub repo is created until you say so. First public deploy comes after the starter links.
 
