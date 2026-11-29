@@ -1,0 +1,2 @@
+/* A section whose pages are all drafts renders as an empty group in the published sidebar. */
+.sidebar-content li:has(> details > ul:empty) { display: none; }

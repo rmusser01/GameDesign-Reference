@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import { sections } from '../sections.mjs';
+
+const pages = await getCollection('docs', (p) => import.meta.env.DEV || !p.data.draft);
+const groups = sections
+  .map(({ dir, label }) => ({
+    label,
+    pages: pages
+      .filter((p) => p.id.startsWith(`${dir}/`))
+      .sort((a, b) => a.data.title.localeCompare(b.data.title)),
+  }))
+  .filter((group) => group.pages.length > 0);
+---
+
+{groups.length === 0 && <p>No pages published yet.</p>}
+{
+  groups.map((group) => (
+    <>
+      <h2>{group.label}</h2>
+      <ul>
+        {group.pages.map((p) => (
+          <li>
+            <a href={`./${p.id}/`}>{p.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))
+}
