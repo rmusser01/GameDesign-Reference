@@ -26,3 +26,4 @@ description: The actions players repeat most, how to design them, and how loops 
 * [Frameworks & Models](../../foundations/frameworks-and-models/), for Daniel Cook's "Loops and Arcs"
 * [Feedback Loops](../feedback-loops/)
 * [Motivation & Player Types](../../player-psychology/motivation-and-player-types/)
+* [Rewards](../../player-psychology/rewards/)
