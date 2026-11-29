@@ -33,3 +33,4 @@ description: Getting players to work together, and giving each of them something
 ## See Also
 
 * [Competition](../competition/)
+* [Tabletop](../../genres/tabletop/)

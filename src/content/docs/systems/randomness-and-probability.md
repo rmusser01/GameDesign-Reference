@@ -34,3 +34,5 @@ description: What chance does for a game, where it belongs, and how to control i
 
 * [Balance](../balance/)
 * [Feedback Loops](../feedback-loops/)
+* [Roguelikes](../../genres/roguelikes/)
+* [Card & Deckbuilding](../../genres/card-and-deckbuilding/)
