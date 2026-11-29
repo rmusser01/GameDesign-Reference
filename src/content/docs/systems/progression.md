@@ -32,3 +32,4 @@ description: How players and characters grow over a game, and the curves and sys
 * [Feedback Loops](../feedback-loops/), for Joris Dormans on combining emergence and progression
 * [Emergence](../emergence/)
 * [Rewards](../../player-psychology/rewards/)
+* [Game Economies](../../economy/game-economies/)
