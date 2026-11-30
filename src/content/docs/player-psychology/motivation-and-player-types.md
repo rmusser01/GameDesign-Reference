@@ -41,3 +41,4 @@ description: Why people play, and models that group players by what they want fr
 * [Frameworks & Models](../../foundations/frameworks-and-models/)
 * [Flow & Engagement](../flow-and-engagement/)
 * [Rewards](../rewards/)
+* [Emotion](../emotion/)

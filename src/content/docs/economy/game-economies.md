@@ -15,6 +15,8 @@ description: Designing how resources, currencies and goods are made, spent and t
     * First part of an introductory series.
 * [How to Design a Game Economy That Supports IAP, Hybrid, and D2C Transactions](https://unity.com/resources/game-economy-design-guide) - Daniel Godley, Unity, 2026
     * Guide focused on free-to-play games.
+* [I Designed Economies for $150M Games: Here's My Ultimate Handbook](https://www.gamedeveloper.com/production/i-designed-economies-for-150m-games-here-s-my-ultimate-handbook) - Alex Wiserax, 2024
+    * Seven-chapter guide to economy, balance and monetization.
 
 ## EVE Online
 
@@ -38,3 +40,4 @@ description: Designing how resources, currencies and goods are made, spent and t
 * [Monetization](../monetization/)
 * [Feedback Loops](../../systems/feedback-loops/)
 * [Progression](../../systems/progression/), for the math of idle games
+* [Resource Systems](../../systems/resource-systems/)

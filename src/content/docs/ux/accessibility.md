@@ -31,6 +31,8 @@ description: Designing games that people with different bodies, minds and circum
 * [Accessible, Not Utilitarian: Design for Everyone in 'Cosmonious High'](https://gdcvault.com/play/1028908/Accessible-Not-Utilitarian-Design-for) - Jazmin Cano, Peter Galbraith, GDC 2023
     * Building inclusive features into a VR game from the start.
 * [Increasing Accessibility and Broadening Disability Representation in Tabletop Games](https://www.gdcvault.com/play/1029321/) - Morgan Baker, Jesse Martinez, Carol Mertz, Rachel Voss, GDC 2023
+* [Breaking Barriers: Combat Accessibility in 'God of War Ragnarök'](https://www.youtube.com/watch?v=iA8tpcHwVtg) - Adam Oliver, GDC 2023
+    * Finding and removing unintended barriers in combat.
 * [Empower Your Players: How to Level-Up Difficulty Modes into Accessibility](https://www.gdcvault.com/play/1034204/Empower-Your-Players-How-to) - Steven Weitz, GDC 2024
     * Why difficulty modes and accessibility aren't the same thing.
 * [Making Accessible Games with Indie Resources](https://www.gdcvault.com/play/1034569/Independent-Games-Summit-Making-Accessible) - Matt MacLean, GDC 2024

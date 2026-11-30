@@ -24,6 +24,8 @@ description: Books on game design, from general introductions to single topics.
     * Applies architecture to level design.
 * [Building Blocks of Tabletop Game Design](https://www.routledge.com/Building-Blocks-of-Tabletop-Game-Design-An-Encyclopedia-of-Mechanisms/Engelstein-Shalev/p/book/9781032015811) - Geoffrey Engelstein, Isaac Shalev, 2nd edition, 2022
     * Reference to hundreds of game mechanisms, organized by category.
+* [How Games Move Us: Emotion by Design](https://www.penguinrandomhouse.com/books/657456/how-games-move-us-by-katherine-isbister/) - Katherine Isbister, 2016
+    * Design techniques that create strong, positive emotion, with examples from Journey and Train.
 * [The Gamer's Brain](https://thegamersbrain.com/) - Celia Hodent, 2017
     * Cognitive psychology and UX applied to games.
 * [Playing to Win](https://www.sirlin.net/ptw) - David Sirlin
