@@ -32,3 +32,4 @@ description: How players learn a game, and how to teach without getting in the w
 * [Playtesting](../../process/playtesting/)
 * [Difficulty](../../systems/difficulty/)
 * [Guidance & Wayfinding](../../level-design/guidance-and-wayfinding/)
+* [Onboarding](../../ux/onboarding/)

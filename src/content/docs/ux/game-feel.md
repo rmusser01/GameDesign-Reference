@@ -29,3 +29,4 @@ description: The sensation of controlling a game, and the polish that makes it s
 ## See Also
 
 * [Books](../../resources/books/), for Steve Swink's *Game Feel*
+* [Combat](../../systems/combat/)
