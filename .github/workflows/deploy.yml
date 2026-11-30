@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# A newer run replaces an older one on the same branch or pull request, so an old deploy can't land last.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -36,8 +41,6 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    concurrency:
-      group: pages
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
