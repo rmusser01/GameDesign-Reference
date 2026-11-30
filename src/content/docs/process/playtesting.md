@@ -25,3 +25,4 @@ description: Watching people play your game, collecting useful feedback, and act
 
 * [Balance](../../systems/balance/)
 * [Difficulty](../../systems/difficulty/)
+* [Prototyping](../prototyping/)

@@ -36,3 +36,4 @@ description: Vocabularies and models for describing how games work and what play
 * [Feedback Loops](../../systems/feedback-loops/)
 * [Motivation & Player Types](../../player-psychology/motivation-and-player-types/)
 * [Theory & Definitions](../theory-and-definitions/)
+* [Design Principles](../design-principles/)
