@@ -43,3 +43,4 @@ description: Designing fights that are readable, satisfying and fair.
 * [Balance](../balance/)
 * [Resource Systems](../resource-systems/)
 * [Accessibility](../../ux/accessibility/), for combat in God of War Ragnarök
+* [Shooters](../../genres/shooters/)
