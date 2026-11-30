@@ -38,3 +38,4 @@ description: Designing contests between players that stay deep, fair and worth w
 * [Cooperation](../cooperation/)
 * [Balance](../../systems/balance/)
 * [Books](../../resources/books/), for David Sirlin's *Playing to Win*
+* [Matchmaking](../matchmaking/)

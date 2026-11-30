@@ -34,3 +34,4 @@ description: Getting players to work together, and giving each of them something
 
 * [Competition](../competition/)
 * [Tabletop](../../genres/tabletop/)
+* [Social Systems & Communities](../social-systems-and-communities/)
