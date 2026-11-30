@@ -30,3 +30,4 @@ description: The sensation of controlling a game, and the polish that makes it s
 
 * [Books](../../resources/books/), for Steve Swink's *Game Feel*
 * [Combat](../../systems/combat/)
+* [Action & Platformers](../../genres/action-and-platformers/)

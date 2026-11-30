@@ -22,3 +22,4 @@ description: Structures for stories that split, and choices that feel meaningful
 ## See Also
 
 * [Interactive Storytelling](../interactive-storytelling/)
+* [RPGs](../../genres/rpgs/)

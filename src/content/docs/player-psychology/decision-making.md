@@ -26,3 +26,4 @@ description: What makes a choice interesting, and the habits of mind players bri
 * [Tabletop](../../genres/tabletop/), for Geoffrey Engelstein on loss aversion
 * [Branching & Choice](../../narrative/branching-and-choice/)
 * [Randomness & Probability](../../systems/randomness-and-probability/)
+* [Strategy](../../genres/strategy/)
